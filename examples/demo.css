@@ -1,0 +1,15 @@
+/* 自定义主题示例：md2html --css examples/demo.css examples/demo.md */
+body {
+  background: #fdf6e3;
+  color: #073642;
+}
+.markdown-body {
+  max-width: 720px;
+}
+.markdown-body h1,
+.markdown-body h2 {
+  color: #b58900;
+}
+.markdown-body blockquote {
+  border-left-color: #b58900;
+}
