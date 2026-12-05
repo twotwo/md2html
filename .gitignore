@@ -1,0 +1,11 @@
+# build.go / local build output
+/md2html
+/md2html.exe
+/dist/
+*.test
+coverage.out
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
