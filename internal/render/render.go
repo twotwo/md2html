@@ -16,7 +16,7 @@ import (
 // GFM enables tables, task lists, strikethrough, autolinks and linkify.
 // Raw HTML is intentionally NOT enabled: goldmark escapes it by default.
 var markdown = goldmark.New(
-	goldmark.WithExtensions(extension.GFM),
+	goldmark.WithExtensions(extension.GFM, Callout),
 	goldmark.WithParserOptions(parser.WithAutoHeadingID()),
 )
 

@@ -1,7 +1,10 @@
 /* 自定义主题示例：md2html --css examples/demo.css examples/demo.md */
+@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap");
 body {
   background: #fdf6e3;
   color: #073642;
+  font-family: "LXGW WenKai Screen", "Noto Sans SC", "Inter", sans-serif;
 }
 .markdown-body {
   max-width: 720px;
@@ -9,7 +12,31 @@ body {
 .markdown-body h1,
 .markdown-body h2 {
   color: #b58900;
+  font-family: "PingFang SC";
 }
 .markdown-body blockquote {
   border-left-color: #b58900;
 }
+
+/* Callout cards: > [!NOTE] Title */
+.markdown-body .callout {
+  --callout-accent: #b58900;
+  margin: 1.25em 0;
+  padding: 0.9em 1.1em;
+  border: 1px solid #e8d9a8;
+  border-left: 4px solid var(--callout-accent);
+  border-radius: 8px;
+  background: #fffbeb;
+}
+.markdown-body .callout-title {
+  margin-bottom: 0.35em;
+  font-weight: 600;
+  color: var(--callout-accent);
+}
+.markdown-body .callout-body > :first-child { margin-top: 0; }
+.markdown-body .callout-body > :last-child { margin-bottom: 0; }
+.markdown-body .callout-note { --callout-accent: #0969da; }
+.markdown-body .callout-tip { --callout-accent: #1a7f37; }
+.markdown-body .callout-important { --callout-accent: #8250df; }
+.markdown-body .callout-warning { --callout-accent: #9a6700; }
+.markdown-body .callout-caution { --callout-accent: #cf222e; }

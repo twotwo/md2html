@@ -101,3 +101,77 @@ body {
 .markdown-body img { max-width: 100%; height: auto; }
 .markdown-body hr { height: 1px; border: 0; background: var(--border); margin: 2em 0; }
 .markdown-body input[type="checkbox"] { margin-right: 0.4em; }
+
+/* Callout cards: > [!NOTE] Title */
+.markdown-body .callout {
+  --callout-accent: var(--link);
+  --callout-bg: #ddf4ff;
+  --callout-border: #b6e3ff;
+  margin: 1.25em 0;
+  padding: 0.9em 1.1em;
+  border: 1px solid var(--callout-border);
+  border-left: 4px solid var(--callout-accent);
+  border-radius: 8px;
+  background: var(--callout-bg);
+}
+.markdown-body .callout-title {
+  margin-bottom: 0.35em;
+  font-weight: 600;
+  color: var(--callout-accent);
+}
+.markdown-body .callout-body > :last-child { margin-bottom: 0; }
+.markdown-body .callout-body > :first-child { margin-top: 0; }
+
+.markdown-body .callout-note {
+  --callout-accent: #0969da;
+  --callout-bg: #ddf4ff;
+  --callout-border: #b6e3ff;
+}
+.markdown-body .callout-tip {
+  --callout-accent: #1a7f37;
+  --callout-bg: #dafbe1;
+  --callout-border: #aceebb;
+}
+.markdown-body .callout-important {
+  --callout-accent: #8250df;
+  --callout-bg: #fbefff;
+  --callout-border: #e6d6ff;
+}
+.markdown-body .callout-warning {
+  --callout-accent: #9a6700;
+  --callout-bg: #fff8c5;
+  --callout-border: #fae17d;
+}
+.markdown-body .callout-caution {
+  --callout-accent: #cf222e;
+  --callout-bg: #ffebe9;
+  --callout-border: #ffcecb;
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body .callout-note {
+    --callout-accent: #79c0ff;
+    --callout-bg: #0c2d6b;
+    --callout-border: #173574;
+  }
+  .markdown-body .callout-tip {
+    --callout-accent: #56d364;
+    --callout-bg: #0a3620;
+    --callout-border: #1d6b3a;
+  }
+  .markdown-body .callout-important {
+    --callout-accent: #d2a8ff;
+    --callout-bg: #271a4d;
+    --callout-border: #493b8a;
+  }
+  .markdown-body .callout-warning {
+    --callout-accent: #e3b341;
+    --callout-bg: #3b2d00;
+    --callout-border: #6b5300;
+  }
+  .markdown-body .callout-caution {
+    --callout-accent: #ff7b72;
+    --callout-bg: #3d1418;
+    --callout-border: #7d2a2f;
+  }
+}

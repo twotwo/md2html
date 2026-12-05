@@ -40,6 +40,17 @@ go run ./cmd/md2html --host 0.0.0.0 -p 8080 doc/article.md
 
 原始 HTML 默认被 goldmark 忽略（不执行脚本）。
 
+### Callout（提示卡片）
+
+引用块首行写 `[!类型] 标题`，即可渲染成一张卡片：
+
+```markdown
+> [!NOTE] Title
+> Contents
+```
+
+支持 `NOTE`、`TIP`、`IMPORTANT`、`WARNING`、`CAUTION`（大小写不敏感）。标题可省略，缺省时使用类型名；卡片正文仍可写任意 Markdown。不符合该格式的引用块保持普通 `<blockquote>`。内置样式按类型着色，自定义 CSS 可用 `.callout`、`.callout-title`、`.callout-body` 覆盖。
+
 ## 构建
 
 项目使用 restic 风格的 `build.go`，无需配置 GOPATH，直接用 `go run` 调用：
