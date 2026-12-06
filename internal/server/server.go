@@ -6,10 +6,13 @@ import (
 	"embed"
 	"errors"
 	"fmt"
+	stdhtml "html"
 	"html/template"
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
+	"strings"
 
 	"github.com/twotwo/md2html/internal/render"
 )
@@ -26,15 +29,30 @@ const pageTemplate = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}}</title>
-<link rel="stylesheet" href="/style.css">
+{{range .Meta}}<meta name="{{.Name}}" content="{{.Value}}">
+{{end}}<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main class="markdown-body">
+<main class="markdown-body" style="--line-chars: {{.LineChars}};" data-line-chars="{{.LineChars}}"{{range .Attrs}} {{.}}{{end}}>
 {{.Body}}
 </main>
 </body>
 </html>
 `
+
+// frontmatterMeta is a frontmatter field exposed in the HTML head.
+type frontmatterMeta struct {
+	Name  string
+	Value string
+}
+
+type pageData struct {
+	Title     string
+	Body      template.HTML
+	LineChars int
+	Meta      []frontmatterMeta
+	Attrs     []template.HTMLAttr
+}
 
 // Server renders one markdown file and serves files next to it.
 type Server struct {
@@ -79,6 +97,29 @@ func New(markdownPath, cssPath, title string) (*Server, error) {
 	}, nil
 }
 
+// frontmatterAttrName turns a frontmatter key into a safe HTML name fragment.
+func frontmatterAttrName(key string) string {
+	var b strings.Builder
+	dash := false
+	for _, r := range strings.ToLower(key) {
+		switch {
+		case r >= 'a' && r <= 'z', r >= '0' && r <= '9':
+			b.WriteRune(r)
+			dash = false
+		default:
+			if !dash && b.Len() > 0 {
+				b.WriteByte('-')
+				dash = true
+			}
+		}
+	}
+	name := strings.Trim(b.String(), "-")
+	if name == "" {
+		return "field"
+	}
+	return name
+}
+
 func checkFile(path, kind string) error {
 	info, err := os.Stat(path)
 	if err != nil {
@@ -116,21 +157,37 @@ func (s *Server) serveIndex(w http.ResponseWriter) {
 		http.Error(w, "读取 markdown 文件失败: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
+	frontmatter := render.ParseFrontmatter(source)
 	body, err := render.Markdown(source)
 	if err != nil {
 		http.Error(w, "渲染 markdown 失败: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
 
+	data := pageData{
+		Title:     s.title,
+		Body:      template.HTML(body),
+		LineChars: frontmatter.LineChars(),
+	}
+	keys := make([]string, 0, len(frontmatter.Values))
+	for key := range frontmatter.Values {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	for _, key := range keys {
+		value := frontmatter.Values[key]
+		name := frontmatterAttrName(key)
+		data.Meta = append(data.Meta, frontmatterMeta{
+			Name:  "md2html:" + name,
+			Value: value,
+		})
+		data.Attrs = append(data.Attrs, template.HTMLAttr(
+			`data-fm-`+name+`="`+stdhtml.EscapeString(value)+`"`,
+		))
+	}
+
 	var buf bytes.Buffer
-	err = s.page.Execute(&buf, struct {
-		Title string
-		Body  template.HTML
-	}{
-		Title: s.title,
-		Body:  template.HTML(body),
-	})
-	if err != nil {
+	if err := s.page.Execute(&buf, data); err != nil {
 		http.Error(w, "生成页面失败: "+err.Error(), http.StatusInternalServerError)
 		return
 	}

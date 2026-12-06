@@ -16,17 +16,20 @@ import (
 // GFM enables tables, task lists, strikethrough, autolinks and linkify.
 // Raw HTML is intentionally NOT enabled: goldmark escapes it by default.
 var markdown = goldmark.New(
-	goldmark.WithExtensions(extension.GFM, Callout),
+	goldmark.WithExtensions(extension.GFM, Callout, Page),
 	goldmark.WithParserOptions(parser.WithAutoHeadingID()),
 )
 
-// Markdown renders markdown source to an HTML fragment.
+// Markdown renders markdown source to an HTML fragment. A leading frontmatter
+// block is stripped so it is not rendered as document text.
 func Markdown(source []byte) ([]byte, error) {
+	body := ParseFrontmatter(source).Body
+
 	// A fresh parser context per call keeps heading IDs unique per document
 	// and makes rendering safe for concurrent HTTP requests.
 	ctx := parser.NewContext(parser.WithIDs(newHeadingIDs()))
 	var buf bytes.Buffer
-	if err := markdown.Convert(source, &buf, parser.WithContext(ctx)); err != nil {
+	if err := markdown.Convert(body, &buf, parser.WithContext(ctx)); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil

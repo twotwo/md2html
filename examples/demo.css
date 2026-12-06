@@ -2,21 +2,54 @@
 @import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css");
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap");
 body {
+  margin: 0;
+  padding: 32px 0;
   background: #fdf6e3;
   color: #073642;
   font-family: "LXGW WenKai Screen", "Noto Sans SC", "Inter", sans-serif;
+  line-height: 1.7;
+  --body-width: 900px;
+  --body-height: 1200px;
+  --pad-y: 64px;
+  --pad-x: 64px;
+  --page-pad-y: 52px;
+  --page-pad-x: 32px;
 }
 .markdown-body {
-  max-width: 720px;
+  width: var(--body-width);
+  min-height: var(--body-height);
+  margin: 0 auto;
+  padding: var(--pad-y) var(--pad-x);
+  /* 内容区宽度 (900 - 64*2 = 772px) 除以字数，得到正文字号 (~35px) */
+  font-size: calc((var(--body-width) - 64px * 2) / var(--line-chars));
+
 }
 .markdown-body h1,
 .markdown-body h2 {
-  color: #b58900;
+  text-align: left;
   font-family: "PingFang SC";
+  margin: 1.35em 0 0.55em;
+  padding: 0.15em 0 0.3em;
+  font-size: 1.35em;
+  font-weight: 700;
+  color: #b58900;
 }
 .markdown-body blockquote {
   border-left-color: #b58900;
 }
+
+/* Page cards: sections separated by a top-level --- */
+.markdown-body .page {
+  /* 负外边距抵消卡片自身水平 padding，保证卡片内正文行宽仍严格等于 900 - 2*--pad-x */
+  margin: 0 calc(var(--page-pad-x) * -1) 1.6em;
+  padding: var(--page-pad-y) var(--page-pad-x);
+  border: 1px solid #e8d9a8;
+  border-radius: 14px;
+  background: #fffbeb;
+}
+.markdown-body .page:last-child { margin-bottom: 0; }
+.markdown-body .page > :first-child { margin-top: 0; }
+.markdown-body .page > :last-child { margin-bottom: 0; }
 
 /* Callout cards: > [!NOTE] Title */
 .markdown-body .callout {

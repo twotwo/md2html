@@ -1,3 +1,7 @@
+---
+aliases: Markdown Demo
+line-chars: 20
+---
 # md2html 演示
 
 这是一个用 [goldmark](https://github.com/yuin/goldmark) 渲染的 **Markdown** 文件。
@@ -17,6 +21,7 @@
 - [x] 启动 HTTP 服务
 - [ ] 喝杯咖啡
 
+---
 ## 表格
 
 | 参数 | 默认值 | 说明 |
@@ -25,7 +30,6 @@
 | `--port` | `8080` | 监听端口 |
 | `--host` | `127.0.0.1` | 监听地址 |
 
----
 ## callout
 
 > [!NOTE] Title

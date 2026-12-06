@@ -51,6 +51,22 @@ go run ./cmd/md2html --host 0.0.0.0 -p 8080 doc/article.md
 
 支持 `NOTE`、`TIP`、`IMPORTANT`、`WARNING`、`CAUTION`（大小写不敏感）。标题可省略，缺省时使用类型名；卡片正文仍可写任意 Markdown。不符合该格式的引用块保持普通 `<blockquote>`。内置样式按类型着色，自定义 CSS 可用 `.callout`、`.callout-title`、`.callout-body` 覆盖。
 
+### Frontmatter 与分页卡片
+
+文件开头的 YAML 风格 frontmatter 会被解析，正文里不再出现这些字段；字段会写入 HTML 的 `<meta name="md2html:字段名">` 和 `<main data-fm-字段名>`：
+
+```markdown
+---
+aliases: Markdown Demo
+line-chars: 20
+---
+# 正文
+```
+
+`line-chars` 必须是 10–200 的整数（非法值回退到 80），同时写入 `<main>` 的 CSS 变量 `--line-chars`，内置与示例 CSS 用它设置正文宽度：`max-width: calc(var(--line-chars, 80) * 1ch)`。自定义 CSS 只要沿用这个变量即可生效。
+
+正文中顶层的 `---` 作为分页符，把前后内容分别包进 `<div class="page">` 卡片；分隔符本身不渲染。没有 `---` 的文档保持原样。可用 `.page` 自定义卡片样式。
+
 ## 构建
 
 项目使用 restic 风格的 `build.go`，无需配置 GOPATH，直接用 `go run` 调用：

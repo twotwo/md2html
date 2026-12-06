@@ -32,7 +32,8 @@ body {
 }
 
 .markdown-body {
-  max-width: 860px;
+  /* frontmatter `line-chars` sets --line-chars on <main>; 1ch ≈ one character. */
+  max-width: calc(var(--line-chars, 80) * 1ch);
   margin: 0 auto;
   padding: 40px 24px 96px;
 }
@@ -101,6 +102,17 @@ body {
 .markdown-body img { max-width: 100%; height: auto; }
 .markdown-body hr { height: 1px; border: 0; background: var(--border); margin: 2em 0; }
 .markdown-body input[type="checkbox"] { margin-right: 0.4em; }
+
+/* Page cards: sections separated by a top-level --- */
+.markdown-body .page {
+  margin: 1.5em 0;
+  padding: 1.5em;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--code-bg);
+}
+.markdown-body .page > :first-child { margin-top: 0; }
+.markdown-body .page > :last-child { margin-bottom: 0; }
 
 /* Callout cards: > [!NOTE] Title */
 .markdown-body .callout {
